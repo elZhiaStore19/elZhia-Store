@@ -1,59 +1,82 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>elZhia Store | Produk & Layanan</title>
-<meta name="description" content="Katalog elZhia Store: produk digital, jasa desain, jual beli kendaraan, dan konsultasi pembiayaan BPKB.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>elZhia Store | Katalog Layanan</title>
+<meta name="description" content="elZhia Store: jasa desain, bantuan dokumen, konsultasi pembiayaan dan pengajuan leasing, layanan administrasi kendaraan, jual beli kendaraan, serta pembuatan lagu dan jingle.">
 <style>
-:root{--blue:#1769d2;--navy:#10264a;--ink:#172238;--muted:#64748b;--bg:#f5f7fb;--white:#fff}
+:root{--navy:#102447;--blue:#1769d2;--ink:#172238;--muted:#65748b;--bg:#f4f7fb;--line:#e4eaf2}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-header{height:70px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(6vw,22px);box-shadow:0 1px 8px #0b1d3512;position:sticky;top:0;z-index:5}
-.brand{font-weight:900;letter-spacing:1.4px;font-size:22px}.brand span{color:var(--blue)}
-nav{display:flex;gap:22px}nav a{color:#34445d;text-decoration:none;font-size:14px;font-weight:700}
-.hero{background:linear-gradient(110deg,#10213f,#1769bd);color:white;padding:82px max(6vw,22px) 88px}
-.hero-inner{max-width:1050px;margin:auto}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:800;color:#c8e0ff}
-h1{font-size:clamp(36px,5vw,58px);line-height:1.08;max-width:760px;margin:18px 0}
-.hero p{max-width:660px;color:#e0ebfa;font-size:17px}.btn{display:inline-block;background:var(--blue);color:white;text-decoration:none;padding:13px 20px;border-radius:9px;font-weight:800;margin-top:14px}.hero .btn{background:#fff;color:#1458a8}
-main{max-width:1050px;margin:auto;padding:58px 22px}.section-kicker{color:var(--blue);font-size:12px;letter-spacing:2px;font-weight:800}h2{font-size:32px;margin:6px 0 8px}.intro{color:var(--muted);margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
-.card{background:white;border:1px solid #e5eaf2;border-radius:16px;padding:25px;box-shadow:0 8px 25px #14294b0a}
-.card .emoji{font-size:28px}.card h3{margin:10px 0 6px;font-size:20px}.card p{color:var(--muted);margin:0 0 10px}
-.card a{color:var(--blue);font-weight:800;text-decoration:none}
-.contact{background:#eaf2ff;border-radius:18px;padding:30px;margin-top:38px}
-footer{text-align:center;color:#738096;padding:25px;font-size:13px}
-@media(max-width:650px){nav{display:none}.hero{padding-top:62px;padding-bottom:66px}.grid{grid-template-columns:1fr}main{padding-top:42px}h2{font-size:27px}}
-</style>
-</head>
+header{height:72px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(6vw,22px);position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #1024470d}
+.brand{font-weight:900;letter-spacing:1.1px;font-size:22px}.brand span{color:var(--blue)}nav{display:flex;gap:22px}nav a{font-size:14px;font-weight:700;color:#33445f;text-decoration:none}
+.hero{background:linear-gradient(115deg,#10213f,#174b88 58%,#1769bd);color:white;padding:76px max(6vw,22px) 82px}.hero-inner{max-width:1080px;margin:auto}.eyebrow{font-size:11px;letter-spacing:2.4px;font-weight:800;color:#c6e2ff}
+h1{font-size:clamp(36px,5.3vw,60px);line-height:1.08;max-width:790px;margin:17px 0}.hero p{font-size:17px;max-width:720px;color:#e2edfb;margin:0}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:9px;margin-top:16px}
+.hero .btn{background:#fff;color:#1558a5}main{max-width:1080px;margin:auto;padding:56px 22px}.kicker{font-size:11px;letter-spacing:2.2px;color:var(--blue);font-weight:900}
+h2{font-size:30px;margin:5px 0}.intro{color:var(--muted);margin:0;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:23px;box-shadow:0 8px 24px #14294b08;display:flex;flex-direction:column}
+.icon{width:50px;height:50px;border-radius:14px;background:#eaf3ff;display:grid;place-items:center;font-size:26px}
+.card h3{font-size:20px;margin:13px 0 6px}.card p{color:var(--muted);margin:0 0 10px}.card ul{margin:0 0 12px;padding-left:19px;color:#4d5c73}.card li{margin:3px 0}
+.price{font-weight:800;color:#1d4f91;font-size:14px;margin-top:auto}.card .btn{align-self:flex-start;font-size:14px;padding:10px 15px}
+.leasing{background:#f5f9ff;border:1px solid #dceaff;border-radius:12px;padding:14px 16px;margin:12px 0}.leasing strong{display:block;margin-bottom:6px}.leasing ul{columns:2;margin-bottom:5px}
+.note{font-size:12px;color:#718096;margin-top:10px}
+.contact{background:#e9f2ff;border:1px solid #d9e8ff;border-radius:18px;padding:28px;margin-top:36px}.contact p{color:#52657e}
+footer{text-align:center;color:#718096;padding:25px;font-size:13px}
+@media(max-width:680px){nav{display:none}.hero{padding-top:58px;padding-bottom:62px}.grid{grid-template-columns:1fr}main{padding-top:40px}h2{font-size:26px}.leasing ul{columns:1}}
+</style></head>
 <body>
-<header>
-  <div class="brand">elZhia <span>STORE</span></div>
-  <nav><a href="#katalog">Katalog</a><a href="#tentang">Tentang</a><a href="#kontak">Kontak</a></nav>
-</header>
-<section class="hero" id="tentang">
- <div class="hero-inner">
-  <div class="eyebrow">YOUR BUSINESS, ONE DESTINATION</div>
-  <h1>Temukan produk dan layanan elZhia Store di satu tempat.</h1>
-  <p>elZhia Store hadir untuk membantu kebutuhan produk digital, desain promosi, jual beli kendaraan, dan konsultasi pembiayaan BPKB.</p>
-  <a class="btn" href="https://wa.me/628164651955?text=Halo%20elZhia%20Store%2C%20saya%20ingin%20bertanya%20tentang%20produk%20dan%20layanan.">Hubungi elZhia Store ↗</a>
- </div>
-</section>
-<main id="katalog">
- <div class="section-kicker">KATALOG ELZHIA STORE</div>
- <h2>Produk & Layanan</h2>
- <p class="intro">Pilih kategori yang kamu butuhkan, lalu hubungi kami melalui WhatsApp.</p>
- <div class="grid">
-  <article class="card"><div class="emoji">📱</div><h3>Produk Digital</h3><p>Ebook dan berbagai produk digital untuk menambah wawasan serta mendukung aktivitas usaha.</p><a href="https://wa.me/628164651955?text=Halo%20elZhia%20Store%2C%20saya%20tertarik%20dengan%20produk%20digital.">Tanyakan produk digital →</a></article>
-  <article class="card"><div class="emoji">🎨</div><h3>Jasa Desain Grafis</h3><p>Pembuatan poster, banner, materi promosi, dan kebutuhan desain media sosial.</p><a href="https://wa.me/628164651955?text=Halo%20elZhia%20Store%2C%20saya%20ingin%20memesan%20jasa%20desain.">Pesan jasa desain →</a></article>
-  <article class="card"><div class="emoji">🛵</div><h3>Jual Beli Kendaraan</h3><p>Informasi dan konsultasi jual beli kendaraan, termasuk motor dan mobil.</p><a href="https://wa.me/628164651955?text=Halo%20elZhia%20Store%2C%20saya%20ingin%20bertanya%20tentang%20kendaraan.">Tanyakan kendaraan →</a></article>
-  <article class="card"><div class="emoji">🤝</div><h3>Konsultasi Pembiayaan BPKB</h3><p>Konsultasi awal pembiayaan dengan jaminan BPKB motor atau mobil. Persetujuan mengikuti ketentuan penyedia pembiayaan.</p><a href="https://wa.me/628164651955?text=Halo%20elZhia%20Store%2C%20saya%20ingin%20konsultasi%20pembiayaan%20BPKB.">Konsultasi sekarang →</a></article>
- </div>
- <section class="contact" id="kontak">
-  <div class="section-kicker">HUBUNGI KAMI</div><h2>Butuh informasi lebih lanjut?</h2>
-  <p class="intro">Hubungi elZhia Store melalui WhatsApp untuk bertanya tentang produk dan layanan.</p>
-  <a class="btn" href="https://wa.me/628164651955?text=Halo%20elZhia%20Store.">Chat WhatsApp</a>
- </section>
-</main>
-<footer>© 2027 elZhia Store. All rights reserved.</footer>
-</body>
-</html>
+<header><div class="brand">elZhia <span>STORE</span></div><nav><a href="#layanan">Layanan</a><a href="#leasing">Leasing</a><a href="#kontak">Kontak</a></nav></header>
+<section class="hero"><div class="hero-inner"><div class="eyebrow">YOUR BUSINESS, ONE DESTINATION</div>
+<h1>Beragam kebutuhan, lebih mudah bersama elZhia Store.</h1>
+<p>Layanan desain, bantuan dokumen, konsultasi pembiayaan dan pengajuan leasing, pengurusan kendaraan, jual beli kendaraan baru maupun bekas, hingga pembuatan lagu dan jingle.</p>
+<a class="btn" href="https://wa.me/6281597772723?text=Halo%20elZhia%20Store%2C%20saya%20ingin%20bertanya%20tentang%20layanan.">Hubungi elZhia Store ↗</a></div></section>
+<main id="layanan"><div class="kicker">KATALOG ELZHIA STORE</div><h2>Produk & Layanan Kami</h2>
+<p class="intro">Pilih layanan yang dibutuhkan. Harga dan estimasi pengerjaan dapat ditanyakan langsung melalui WhatsApp.</p>
+<div class="grid">
+<article class="card"><div class="icon">🎨</div><h3>Desain & Kreatif</h3><p>Materi visual untuk kebutuhan usaha, acara, dan promosi.</p><ul><li>Desain spanduk dan banner</li><li>Desain stand banner</li><li>Desain grafis</li><li>Desain menu usaha</li></ul><div class="price">Harga: konsultasi sesuai kebutuhan</div><a class="btn" href="https://wa.me/6281597772723?text=Halo%20elZhia%20Store%2C%20saya%20ingin%20memesan%20jasa%20desain.">Pesan desain</a></article>
+<article class="card"><div class="icon">📄</div><h3>Bantuan Pengurusan Dokumen</h3><p>Bantuan informasi dan pendampingan pengurusan dokumen administrasi.</p><ul><li>NPWP</li><li>KTP dan Kartu Keluarga (KK)</li><li>Dokumen administrasi lainnya</li></ul><div class="price">Biaya dan persyaratan: konsultasi</div><a class="btn" href="https://wa.me/6281597772723?text=Halo%20elZhia%20Store%2C%20saya%20ingin%20bertanya%20tentang%20bantuan%20dokumen.">Tanyakan dokumen</a><div class="note">Pengurusan mengikuti prosedur instansi resmi. Jangan kirim OTP, PIN, atau kata sandi.</div></article>
+<article class="card"><div class="icon">🤝</div><h3>Pinjaman Dana & Konsultasi Pembiayaan</h3><p>Konsultasi kebutuhan dana dengan jaminan yang sesuai ketentuan penyedia pembiayaan.</p><ul><li>Jaminan BPKB motor</li><li>Jaminan BPKB mobil</li><li>Jaminan sertifikat</li></ul>
+<div class="leasing"><strong>Opsi perusahaan leasing/pembiayaan di wilayah Karawang yang dapat ditanyakan:</strong><ul><li>BFI Finance</li>
+<li>Sinarmas Multifinance</li>
+<li>Adira Finance</li>
+<li>WOM Finance</li>
+<li>Mandiri Utama Finance (MUF)</li>
+<li>Mandiri Tunas Finance (MTF)</li>
+<li>Astra Credit Companies (ACC)</li>
+<li>Clipan Finance</li>
+<li>Bussan Auto Finance (BAF)</li>
+<li>Toyota Astra Financial Services (TAF)</li>
+<li>Dipo Star Finance</li>
+<li>CIMB Niaga Auto Finance</li>
+<li>Indomobil Finance</li>
+<li>BRI Finance</li>
+<li>BCA Finance</li>
+<li>Mega Finance</li>
+<li>SMS Finance</li>
+<li>CSUL Finance</li></ul><div class="note">Daftar ini merupakan contoh perusahaan yang ditemukan memiliki kantor/layanan di Karawang, bukan daftar lengkap seluruh leasing.</div></div>
+<div class="price">Syarat dan simulasi: konsultasi</div><a class="btn" href="https://wa.me/6281597772723?text=Halo%20elZhia%20Store%2C%20saya%20ingin%20konsultasi%20pinjaman%20dana%20dengan%20jaminan%20BPKB%20atau%20sertifikat.">Konsultasi pinjaman</a><div class="note">Bantuan konsultasi dan informasi opsi pengajuan. Pengajuan, persetujuan, pencairan, bunga, biaya, dan ketentuan ditentukan masing-masing penyedia. Tidak menjamin persetujuan atau menyatakan kemitraan resmi.</div></article>
+<article class="card"><div class="icon">🚘</div><h3>Layanan Administrasi Kendaraan</h3><p>Bantuan informasi dan pendampingan proses administrasi kendaraan.</p><ul><li>Perpanjangan STNK</li><li>Balik nama kendaraan</li><li>Mutasi kendaraan</li></ul><div class="price">Biaya dan estimasi: konsultasi</div><a class="btn" href="https://wa.me/6281597772723?text=Halo%20elZhia%20Store%2C%20saya%20ingin%20mengurus%20administrasi%20kendaraan.">Tanyakan layanan</a><div class="note">Proses mengikuti persyaratan dan prosedur instansi berwenang.</div></article>
+<article class="card"><div class="icon">🛵</div><h3>Jual Beli Kendaraan</h3><p>Melayani informasi jual beli kendaraan baru maupun bekas.</p><ul><li>Motor baru dan bekas</li><li>Mobil baru dan bekas</li><li>Konsultasi jual atau cari kendaraan</li><li>Informasi opsi pembiayaan/leasing untuk pembelian kendaraan</li></ul><div class="leasing"><strong>Opsi leasing/pembiayaan di Karawang yang dapat ditanyakan:</strong><ul><li>BFI Finance</li>
+<li>Sinarmas Multifinance</li>
+<li>Adira Finance</li>
+<li>WOM Finance</li>
+<li>Mandiri Utama Finance (MUF)</li>
+<li>Mandiri Tunas Finance (MTF)</li>
+<li>Astra Credit Companies (ACC)</li>
+<li>Clipan Finance</li>
+<li>Bussan Auto Finance (BAF)</li>
+<li>Toyota Astra Financial Services (TAF)</li>
+<li>Dipo Star Finance</li>
+<li>CIMB Niaga Auto Finance</li>
+<li>Indomobil Finance</li>
+<li>BRI Finance</li>
+<li>BCA Finance</li>
+<li>Mega Finance</li>
+<li>SMS Finance</li>
+<li>CSUL Finance</li></ul><div class="note">Ketersediaan pembiayaan bergantung pada jenis kendaraan, dealer, wilayah layanan, dan persetujuan perusahaan.</div></div><div class="price">Harga kendaraan: sesuai unit dan kondisi</div><a class="btn" href="https://wa.me/6281597772723?text=Halo%20elZhia%20Store%2C%20saya%20ingin%20jual%20atau%20membeli%20kendaraan%20dan%20bertanya%20tentang%20opsi%20leasing.">Cari / jual kendaraan</a></article>
+<article class="card"><div class="icon">🎵</div><h3>Pembuatan Lagu & Jingle</h3><p>Karya musik untuk kebutuhan pribadi, usaha, dan momen spesial.</p><ul><li>Lagu ulang tahun</li><li>Jingle usaha atau brand</li><li>Lagu tema dan pesanan khusus</li></ul><div class="price">Harga: konsultasi sesuai konsep</div><a class="btn" href="https://wa.me/6281597772723?text=Halo%20elZhia%20Store%2C%20saya%20ingin%20memesan%20lagu%20atau%20jingle.">Pesan lagu / jingle</a></article>
+</div>
+<section id="leasing" class="contact"><div class="kicker">PENGAJUAN PEMBIAYAAN KARAWANG</div><h2>Konsultasikan opsi leasing</h2><p>elZhia Store membantu konsultasi awal dan informasi opsi pengajuan untuk pembiayaan kendaraan atau pinjaman dengan agunan. Kami akan membantu mengarahkan pertanyaan sesuai kebutuhan; keputusan akhir berada pada perusahaan pembiayaan.</p><a class="btn" href="https://wa.me/6281597772723?text=Halo%20elZhia%20Store%2C%20saya%20ingin%20konsultasi%20opsi%20leasing%20di%20Karawang.">Tanya opsi leasing via WhatsApp</a></section>
+<section id="kontak" class="contact"><div class="kicker">HUBUNGI KAMI</div><h2>Ada kebutuhan? Mari diskusikan.</h2><p>WhatsApp elZhia Store: <strong>0815 9777 2723</strong></p><a class="btn" href="https://wa.me/6281597772723?text=Halo%20elZhia%20Store%2C%20saya%20ingin%20konsultasi.">WhatsApp elZhia Store</a></section>
+</main><footer>© 2027 elZhia Store. Semua hak dilindungi.</footer></body></html>

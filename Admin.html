@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin EL-Zhia Store</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081326;color:#fff;font-family:Arial,sans-serif;padding:24px}
+main{max-width:460px;margin:55px auto;background:#14243d;padding:28px;border-radius:18px}
+h1{color:#58baff}
+input,button{width:100%;padding:14px;margin:9px 0;border:0;border-radius:9px;font-size:15px}
+button{background:#1689e8;color:white;font-weight:bold}
+#dashboard{display:none}
+.muted{color:#b9c9dc;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>EL-Zhia Store</h1>
+<p class="muted">Admin Control Panel</p>
+
+<section id="login">
+<h3>Login Admin</h3>
+<input id="email" type="email" placeholder="Email admin">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Masuk</button>
+<p id="message" class="muted"></p>
+</section>
+
+<section id="dashboard">
+<h2>Selamat datang, Admin!</h2>
+<p id="identity"></p>
+<p class="muted">Akses admin berhasil diverifikasi.</p>
+<button onclick="logout()">Logout</button>
+</section>
+</main>
+
+<script>
+const SUPABASE_URL = "https://nbyiunekjvlfglktfjao.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_bAZFglBVDo4k9HcgQ6ZaNg_eowfp1wD";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function checkAdmin(){
+  const {data:{user}} = await db.auth.getUser();
+
+  if(!user){
+    showLogin();
+    return;
+  }
+
+  const {data,error} = await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id",user.id)
+    .maybeSingle();
+
+  if(error || !data){
+    await db.auth.signOut();
+    document.getElementById("message").textContent =
+      "Akun ini belum memiliki izin admin.";
+    showLogin();
+    return;
+  }
+
+  document.getElementById("login").style.display="none";
+  document.getElementById("dashboard").style.display="block";
+  document.getElementById("identity").textContent=user.email;
+}
+
+function showLogin(){
+  document.getElementById("login").style.display="block";
+  document.getElementById("dashboard").style.display="none";
+}
+
+async function login(){
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+  const message=document.getElementById("message");
+
+  message.textContent="Memeriksa akun...";
+
+  const {error}=await db.auth.signInWithPassword({
+    email,password
+  });
+
+  if(error){
+    message.textContent="Login gagal: "+error.message;
+    return;
+  }
+
+  await checkAdmin();
+}
+
+async function logout(){
+  await db.auth.signOut();
+  showLogin();
+  document.getElementById("message").textContent="Anda sudah logout.";
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT") showLogin();
+});
+
+checkAdmin();
+</script>
+</body>
+</html>

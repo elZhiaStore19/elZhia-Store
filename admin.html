@@ -39,10 +39,11 @@ button{background:#1689e8;color:white;font-weight:bold}
 </main>
 
 <script>
-const SUPABASE_URL = "https://nbyiunekjvlfglktfjao.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://nbyiunekjvlfglktfjao.supabase.co";
+
 const SUPABASE_KEY = "sb_publishable_bAZFglBVDo4k9HcgQ6ZaNg_eowfp1wD";
-  
-  const db = window.supabase.createClient(
+
+const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );

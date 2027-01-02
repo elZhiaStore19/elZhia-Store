@@ -26,7 +26,17 @@ button{background:#1689e8;color:#fff;font-weight:bold;cursor:pointer}button:disa
 <h2>Login Admin</h2>
 <input id="email" type="email" placeholder="Email admin" autocomplete="username">
 <input id="password" type="password" placeholder="Password" autocomplete="current-password">
-<button id="loginButton" type="button">Masuk</button><p id="message" class="muted">Memuat sistem...</p>
+<button id="loginButton" type="button">Masuk</button>
+<button id="forgotButton" class="secondary" type="button">Lupa password?</button>
+<p id="message" class="muted">Memuat sistem...</p>
+</section>
+<section id="recovery" class="panel login" style="display:none">
+<h2>Buat Password Baru</h2>
+<p class="muted">Masukkan password baru untuk akun admin Anda.</p>
+<input id="newPassword" type="password" minlength="8" placeholder="Password baru (minimal 8 karakter)" autocomplete="new-password">
+<input id="confirmPassword" type="password" minlength="8" placeholder="Ulangi password baru" autocomplete="new-password">
+<button id="updatePasswordButton" type="button">Simpan Password Baru</button>
+<p id="recoveryMessage" class="muted" role="status"></p>
 </section>
 <div id="dashboard">
 <section class="panel">
@@ -66,6 +76,41 @@ function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;",
 function escapeAttr(s){return escapeHtml(s)}
 function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;el("productId").value=p.id;el("name").value=p.name;el("category").value=p.category||"Umum";el("price").value=p.price;el("description").value=p.description||"";el("imageUrl").value=p.image_url||"";el("sortOrder").value=p.sort_order||0;el("isActive").value=String(p.is_active);el("imageFile").value="";el("formTitle").textContent="Edit Produk";el("saveButton").textContent="Perbarui Produk";window.scrollTo({top:0,behavior:"smooth"})}
 async function uploadImage(file){if(!file)return null;if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Format foto harus JPG, PNG, atau WEBP.");if(file.size>5*1024*1024)throw new Error("Ukuran foto maksimal 5 MB.");const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";const path=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;const {error}=await db.storage.from("products").upload(path,file,{upsert:false,contentType:file.type});if(error)throw error;return db.storage.from("products").getPublicUrl(path).data.publicUrl}
+
+// Pemulihan password admin melalui tautan email Supabase.
+el("forgotButton").addEventListener("click",async()=>{
+ const email=el("email").value.trim();
+ if(!email){el("message").textContent="Isi email admin terlebih dahulu.";el("email").focus();return}
+ const b=el("forgotButton");b.disabled=true;el("message").textContent="Mengirim tautan pemulihan...";
+ try{
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:"https://elzhiastore19.github.io/elZhia-Store/admin.html"});
+  if(error)throw error;
+  el("message").textContent="Jika email terdaftar, tautan pemulihan telah dikirim. Periksa kotak masuk dan folder spam.";
+ }catch(e){el("message").textContent="Gagal mengirim tautan: "+e.message}
+ finally{b.disabled=false}
+});
+el("updatePasswordButton").addEventListener("click",async()=>{
+ const p=el("newPassword").value,cp=el("confirmPassword").value,b=el("updatePasswordButton");
+ if(p.length<8){el("recoveryMessage").textContent="Password minimal 8 karakter.";return}
+ if(p!==cp){el("recoveryMessage").textContent="Kedua password belum sama.";return}
+ b.disabled=true;el("recoveryMessage").textContent="Menyimpan password...";
+ try{
+  const {error}=await db.auth.updateUser({password:p});
+  if(error)throw error;
+  el("recoveryMessage").textContent="Password berhasil diperbarui. Silakan login menggunakan password baru.";
+  el("newPassword").value="";el("confirmPassword").value="";
+  await db.auth.signOut();
+  el("recovery").style.display="none";showLogin("Password berhasil diganti. Silakan login.");
+ }catch(e){el("recoveryMessage").textContent="Gagal memperbarui password: "+e.message}
+ finally{b.disabled=false}
+});
+db.auth.onAuthStateChange((event)=>{
+ if(event==="PASSWORD_RECOVERY"){
+  el("login").style.display="none";el("dashboard").style.display="none";el("recovery").style.display="block";
+  el("recoveryMessage").textContent="Tautan valid. Silakan buat password baru.";
+ }
+});
+
 el("loginButton").addEventListener("click",async()=>{const email=el("email").value.trim(),password=el("password").value;if(!email||!password){el("message").textContent="Isi email dan password terlebih dahulu.";return}const b=el("loginButton");b.disabled=true;el("message").textContent="Memeriksa akun...";try{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await checkAdmin()}catch(e){el("message").textContent="Login gagal: "+e.message}finally{b.disabled=false}});
 el("logoutButton").addEventListener("click",async()=>{await db.auth.signOut();showLogin("Anda sudah logout.")});
 el("productForm").addEventListener("submit",async ev=>{ev.preventDefault();const b=el("saveButton");b.disabled=true;note("Menyimpan produk...");try{let image_url=el("imageUrl").value.trim()||null;const file=el("imageFile").files[0];if(file)image_url=await uploadImage(file);const payload={name:el("name").value.trim(),category:el("category").value.trim()||"Umum",description:el("description").value.trim(),price:Number(el("price").value),image_url,is_active:el("isActive").value==="true",sort_order:Number(el("sortOrder").value)||0,updated_at:new Date().toISOString()};if(!payload.name)throw new Error("Nama produk wajib diisi.");const id=el("productId").value;const q=id?db.from("products").update(payload).eq("id",id):db.from("products").insert(payload);const {error}=await q;if(error)throw error;resetForm();await loadProducts();note("Produk berhasil disimpan.")}catch(e){note("Gagal menyimpan: "+e.message)}finally{b.disabled=false}});

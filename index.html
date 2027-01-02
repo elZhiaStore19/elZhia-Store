@@ -358,6 +358,13 @@ footer{background:linear-gradient(100deg,#081d3e,#123b83 65%,#34286f)}
  #layanan>.grid .service-card,#katalog .service-card{transition:none}
 }
 
+
+/* Product photo zoom lightbox */
+.product-lightbox{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);background:rgba(5,15,35,.91);backdrop-filter:blur(7px);cursor:zoom-out}
+.product-lightbox img{display:block;max-width:min(1100px,94vw);max-height:88vh;width:auto;height:auto;object-fit:contain;border-radius:14px;box-shadow:0 24px 70px #0009;cursor:default}
+.lightbox-close{position:absolute;top:18px;right:22px;width:46px;height:46px;border:1px solid #ffffff70;border-radius:50%;background:#fff;color:#16345e;font-size:32px;line-height:1;cursor:pointer;box-shadow:0 5px 20px #0005}
+.photo-wrap img{cursor:zoom-in}
+
 </style></head><body>
 <div class="topline">📍 Melayani Karawang dan sekitarnya &nbsp; • &nbsp; Konsultasi dan informasi melalui WhatsApp</div>
 <header><div class="nav"><a href="#" aria-label="elZhia Store"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMTUwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzBiMzQ3OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE2ODNlOCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZDM0ZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YzOWEwMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cGF0aCBkPSJNMjAgNzkgUTE4IDI3IDczIDE2IFExMTggOCAxMzIgNTIgTDExNiAxMTkgUTgzIDE0MyAzOCAxMTYgWiIgZmlsbD0idXJsKCNiKSIvPgo8cGF0aCBkPSJNNDIgODkgUTQ4IDQyIDkwIDM3IFExMDggMzUgMTE5IDUxIEw5OCAxMTEgUTY4IDEyMyA0MiA4OVoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3Ii8+CjxwYXRoIGQ9Ik03OSAxOSBMMTQyIDE5IEwxMTEgNTUgTDE0OCA1NSBMODMgMTI3IEwxMDEgNzMgTDY2IDczIFoiIGZpbGw9InVybCgjZykiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjx0ZXh0IHg9IjE2NSIgeT0iNzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjU0IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMTAyYjU5Ij5lbFpoaWE8L3RleHQ+Cjx0ZXh0IHg9IjM1NSIgeT0iNzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjU0IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjZjNhNDAwIj5TdG9yZTwvdGV4dD4KPHRleHQgeD0iMTY5IiB5PSIxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iMiIgZmlsbD0iIzQ5NjE3ZiI+WU9VUiBCVVNJTkVTUywgT05FIERFU1RJTkFUSU9OPC90ZXh0Pgo8L3N2Zz4=" alt="Logo elZhia Store"></a><nav><a href="#">Beranda</a><a href="#layanan">Layanan</a><a href="#tentang">Tentang</a><a href="#kontak">Kontak</a></nav><a class="nav-cta" href="https://wa.me/6281597772723?text=Halo%20elZhia%20Store%2C%20saya%20ingin%20bertanya." target="_blank">☏ WhatsApp</a></div></header>
@@ -403,6 +410,30 @@ const {data,error}=await client.from("products").select("id,name,category,descri
 if(error)throw error;
 if(!data||!data.length){box.innerHTML='<p style="color:#63748c">Katalog produk sedang diperbarui. Silakan hubungi kami melalui WhatsApp.</p>';return;}
 box.innerHTML=data.map(p=>'<article class="service-card"><div class="photo-wrap">'+(p.image_url?'<img src="'+String(p.image_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="'+String(p.name).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" loading="lazy">':'<div style="height:100%;display:grid;place-items:center;color:#1268cf;font-size:42px">◆</div>')+'</div><div class="card-body"><div class="tag">'+String(p.category||"PRODUK").toUpperCase()+'</div><h3>'+String(p.name).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</h3><p>'+String(p.description||"Silakan hubungi kami untuk informasi produk.").replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</p><strong style="color:#1558a7;margin-bottom:15px">'+new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(p.price)||0)+'</strong><a class="card-link" href="https://wa.me/6281597772723?text='+encodeURIComponent("Halo elZhia Store, saya tertarik dengan "+p.name+". Mohon informasinya.")+'" target="_blank" rel="noopener">Tanya via WhatsApp ↗</a></div></article>').join("");
+
+box.querySelectorAll(".photo-wrap img").forEach(img=>{
+  img.style.cursor="zoom-in";
+  img.title="Klik untuk melihat foto lebih besar";
+});
+box.addEventListener("click",function(event){
+  const photo=event.target.closest(".photo-wrap img");
+  if(!photo)return;
+  const overlay=document.createElement("div");
+  overlay.className="product-lightbox";
+  overlay.setAttribute("role","dialog");
+  overlay.setAttribute("aria-modal","true");
+  overlay.setAttribute("aria-label","Foto produk ukuran besar");
+  overlay.innerHTML='<button type="button" class="lightbox-close" aria-label="Tutup">×</button><img alt="">';
+  const large=overlay.querySelector("img");
+  large.src=photo.currentSrc||photo.src;
+  large.alt=photo.alt||"Foto produk";
+  document.body.appendChild(overlay);
+  document.body.style.overflow="hidden";
+  const close=()=>{overlay.remove();document.body.style.overflow="";document.removeEventListener("keydown",onKey)};
+  const onKey=e=>{if(e.key==="Escape")close()};
+  overlay.addEventListener("click",e=>{if(e.target===overlay||e.target.closest(".lightbox-close"))close()});
+  document.addEventListener("keydown",onKey);
+});
 }catch(e){box.innerHTML='<p style="color:#63748c">Katalog belum dapat dimuat. Silakan hubungi kami melalui WhatsApp.</p>';console.error(e)}
 })();
 </script>

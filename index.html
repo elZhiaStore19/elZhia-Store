@@ -205,6 +205,96 @@ main#layanan{
   #layanan>.grid h3{font-size:19px}
 }
 
+
+/* Comfortable, consistent page layout */
+html{scroll-padding-top:88px}
+body{background:#f5f8fc;line-height:1.65}
+.topline{padding:8px 18px;font-size:12px}
+header{background:rgba(255,255,255,.97)}
+.nav{max-width:1180px;min-height:72px;padding:12px 26px}
+.logo{width:235px;max-width:48vw}
+nav{gap:clamp(14px,2.2vw,28px)}
+nav a{font-size:13px;padding:8px 0}
+.nav-cta{white-space:nowrap;padding:11px 17px}
+.hero-visual{
+  width:100%;height:auto!important;min-height:0!important;
+  aspect-ratio:1542/349;max-height:390px;
+  display:grid;place-items:center;background:#092653;
+}
+.hero-banner{width:100%;height:100%;object-fit:contain!important;object-position:center!important;animation:none!important;transform:none!important}
+.hero-visual:after{background:linear-gradient(0deg,#061d4b28,transparent 38%);pointer-events:none}
+.hero-caption{bottom:16px;max-width:calc(100% - 28px)}
+main#layanan{max-width:1180px;width:100%;padding:56px 26px 64px}
+#layanan>.section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,440px);align-items:end;gap:36px;margin-bottom:0}
+.section-head h2{font-size:clamp(27px,3vw,35px);line-height:1.2;letter-spacing:-.7px}
+.section-head p{font-size:14px;line-height:1.7}
+#layanan>.grid,#katalog .grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;margin-top:28px;align-items:stretch
+}
+#layanan>.grid .service-card,#katalog .service-card{
+  height:100%;min-width:0;border:1px solid #e4eaf2;border-radius:17px;
+  box-shadow:0 5px 18px rgba(19,47,83,.055);animation:none;
+}
+#layanan>.grid .photo-wrap,#katalog .photo-wrap{
+  height:auto;aspect-ratio:16/10;flex:0 0 auto;background:#e7eef8
+}
+#layanan>.grid .photo-wrap img,#katalog .photo-wrap img{
+  width:100%;height:100%;object-fit:cover;object-position:center;display:block
+}
+#layanan>.grid .card-body,#katalog .card-body{padding:20px;gap:0}
+#layanan>.grid .card-body:before{display:none!important;content:none!important}
+#layanan>.grid h3,#katalog h3{font-size:19px;line-height:1.35;margin:8px 0}
+#layanan>.grid .card-body p,#katalog .card-body p{font-size:13.5px;line-height:1.65;margin:0 0 20px}
+#layanan>.grid .card-link,#katalog .card-link{margin-top:auto;min-height:43px}
+#katalog{margin:68px 0 0!important;padding-top:36px;border-top:1px solid #e4eaf2}
+#katalog .section-head{margin-bottom:0}
+.info{margin:68px 0 0;padding:34px;gap:34px;border-radius:20px}
+.info h2{font-size:23px;line-height:1.35}
+.info p{line-height:1.7}
+.contact{margin:22px 0 0;padding:28px 32px;border-radius:18px}
+.contact h2{font-size:24px}
+footer{margin-top:52px;padding:30px 26px}
+.foot-inner{max-width:1180px}
+.floating-wa{box-shadow:0 6px 20px #087c3d44}
+@media(max-width:900px){
+ .nav{padding:12px 20px}
+ #layanan>.section-head{grid-template-columns:1fr;gap:10px}
+ #layanan>.grid,#katalog .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+ .info{gap:24px;padding:28px}
+}
+@media(max-width:600px){
+ .topline{padding:7px 12px;font-size:10px}
+ .nav{min-height:60px;padding:9px 16px}
+ .logo{width:190px}
+ .nav-cta{font-size:11px;padding:9px 12px}
+ .hero-visual{aspect-ratio:1542/470;max-height:none}
+ .hero-banner{object-fit:contain!important}
+ .hero-caption{bottom:8px;gap:7px;font-size:9px;padding:5px 7px 5px 10px}
+ .hero-caption a{padding:6px 8px}
+ main#layanan{padding:38px 16px 46px}
+ #layanan>.section-head{display:block}
+ #layanan>.section-head p{margin-top:9px;font-size:13px}
+ #layanan>.grid,#katalog .grid{grid-template-columns:1fr;gap:16px;margin-top:20px}
+ #layanan>.grid .photo-wrap,#katalog .photo-wrap{aspect-ratio:16/9}
+ #layanan>.grid .card-body,#katalog .card-body{padding:18px}
+ #layanan>.grid h3,#katalog h3{font-size:18px}
+ #katalog{margin-top:48px!important;padding-top:28px}
+ #katalog .section-head{display:block}
+ .info{margin-top:48px;padding:23px 19px;grid-template-columns:1fr;gap:22px}
+ .info h2{font-size:21px}
+ .contact{padding:22px 19px}
+ .contact h2{font-size:21px}
+ .contact .primary{display:inline-flex;margin-top:16px}
+ footer{margin-top:38px;padding:26px 18px}
+ .foot-logo{width:190px}
+ .foot-note{text-align:left}
+ .floating-wa{right:12px;bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-banner,.service-card,.nav-cta,.floating-wa{animation:none!important;transition:none!important}
+}
+
 </style></head><body>
 <div class="topline">📍 Melayani Karawang dan sekitarnya &nbsp; • &nbsp; Konsultasi dan informasi melalui WhatsApp</div>
 <header><div class="nav"><a href="#" aria-label="elZhia Store"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMTUwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzBiMzQ3OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE2ODNlOCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZDM0ZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YzOWEwMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cGF0aCBkPSJNMjAgNzkgUTE4IDI3IDczIDE2IFExMTggOCAxMzIgNTIgTDExNiAxMTkgUTgzIDE0MyAzOCAxMTYgWiIgZmlsbD0idXJsKCNiKSIvPgo8cGF0aCBkPSJNNDIgODkgUTQ4IDQyIDkwIDM3IFExMDggMzUgMTE5IDUxIEw5OCAxMTEgUTY4IDEyMyA0MiA4OVoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3Ii8+CjxwYXRoIGQ9Ik03OSAxOSBMMTQyIDE5IEwxMTEgNTUgTDE0OCA1NSBMODMgMTI3IEwxMDEgNzMgTDY2IDczIFoiIGZpbGw9InVybCgjZykiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjx0ZXh0IHg9IjE2NSIgeT0iNzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjU0IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMTAyYjU5Ij5lbFpoaWE8L3RleHQ+Cjx0ZXh0IHg9IjM1NSIgeT0iNzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjU0IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjZjNhNDAwIj5TdG9yZTwvdGV4dD4KPHRleHQgeD0iMTY5IiB5PSIxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iMiIgZmlsbD0iIzQ5NjE3ZiI+WU9VUiBCVVNJTkVTUywgT05FIERFU1RJTkFUSU9OPC90ZXh0Pgo8L3N2Zz4=" alt="Logo elZhia Store"></a><nav><a href="#">Beranda</a><a href="#layanan">Layanan</a><a href="#tentang">Tentang</a><a href="#kontak">Kontak</a></nav><a class="nav-cta" href="https://wa.me/6281597772723?text=Halo%20elZhia%20Store%2C%20saya%20ingin%20bertanya." target="_blank">☏ WhatsApp</a></div></header>

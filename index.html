@@ -415,25 +415,7 @@ box.querySelectorAll(".photo-wrap img").forEach(img=>{
   img.style.cursor="zoom-in";
   img.title="Klik untuk melihat foto lebih besar";
 });
-box.addEventListener("click",function(event){
-  const photo=event.target.closest(".photo-wrap img");
-  if(!photo)return;
-  const overlay=document.createElement("div");
-  overlay.className="product-lightbox";
-  overlay.setAttribute("role","dialog");
-  overlay.setAttribute("aria-modal","true");
-  overlay.setAttribute("aria-label","Foto produk ukuran besar");
-  overlay.innerHTML='<button type="button" class="lightbox-close" aria-label="Tutup">×</button><img alt="">';
-  const large=overlay.querySelector("img");
-  large.src=photo.currentSrc||photo.src;
-  large.alt=photo.alt||"Foto produk";
-  document.body.appendChild(overlay);
-  document.body.style.overflow="hidden";
-  const close=()=>{overlay.remove();document.body.style.overflow="";document.removeEventListener("keydown",onKey)};
-  const onKey=e=>{if(e.key==="Escape")close()};
-  overlay.addEventListener("click",e=>{if(e.target===overlay||e.target.closest(".lightbox-close"))close()});
-  document.addEventListener("keydown",onKey);
-});
+
 }catch(e){box.innerHTML='<p style="color:#63748c">Katalog belum dapat dimuat. Silakan hubungi kami melalui WhatsApp.</p>';console.error(e)}
 })();
 </script>

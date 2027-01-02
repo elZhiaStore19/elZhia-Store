@@ -110,6 +110,101 @@ main{padding:46px 15px}
 footer{margin-top:48px}
 }
 
+
+/* Layout correction: balanced sections and full banner visibility */
+.hero-visual{
+  width:100%;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:1542 / 349;
+  max-height:none;
+  background:#082653;
+}
+.hero-banner{
+  width:100%;
+  height:100%;
+  object-fit:contain!important;
+  object-position:center!important;
+  animation:none!important;
+  transform:none!important;
+}
+.hero-visual:after{pointer-events:none}
+.hero-caption{bottom:14px}
+.hero-click{bottom:7%}
+main#layanan{
+  width:min(100%,1240px);
+  margin:0 auto;
+  padding:58px 24px 70px;
+}
+#layanan>.section-head{
+  display:grid;
+  grid-template-columns:1fr minmax(260px,460px);
+  align-items:end;
+  gap:30px;
+  margin-bottom:8px;
+}
+#layanan>.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;
+  gap:22px;
+  margin-top:28px;
+}
+#layanan>.grid .service-card{
+  min-width:0;
+  min-height:0;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border-radius:18px;
+}
+#layanan>.grid .photo-wrap{
+  width:100%;
+  height:205px;
+  flex:0 0 205px;
+  overflow:hidden;
+}
+#layanan>.grid .photo-wrap img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center;
+}
+#layanan>.grid .card-body{
+  min-height:0;
+  flex:1;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+}
+#layanan>.grid .card-body:before{display:none!important;content:none!important}
+#layanan>.grid .card-body p{flex:1;margin-bottom:18px}
+#layanan>.grid .card-link{margin-top:auto}
+#katalog .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#katalog .photo-wrap{height:205px}
+.info{margin-top:42px}
+@media(max-width:900px){
+  #layanan>.section-head{grid-template-columns:1fr;gap:8px}
+  #layanan>.grid,#katalog .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+  #layanan>.grid .photo-wrap{height:185px;flex-basis:185px}
+}
+@media(max-width:600px){
+  .hero-visual{aspect-ratio:1542 / 500;height:auto!important;min-height:0!important}
+  .hero-banner{object-fit:contain!important}
+  .hero-caption{bottom:7px;max-width:calc(100% - 12px);font-size:9px;padding:6px 8px;gap:6px}
+  .hero-caption a{padding:5px 8px}
+  .hero-click{display:none}
+  main#layanan{padding:38px 15px 48px}
+  #layanan>.section-head{display:block}
+  #layanan>.section-head p{margin-top:8px}
+  #layanan>.grid,#katalog .grid{grid-template-columns:1fr;gap:15px;margin-top:22px}
+  #layanan>.grid .photo-wrap,#katalog .photo-wrap{height:200px;flex-basis:200px}
+  #layanan>.grid .card-body{padding:19px}
+  #layanan>.grid h3{font-size:19px}
+}
+
 </style></head><body>
 <div class="topline">📍 Melayani Karawang dan sekitarnya &nbsp; • &nbsp; Konsultasi dan informasi melalui WhatsApp</div>
 <header><div class="nav"><a href="#" aria-label="elZhia Store"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMTUwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzBiMzQ3OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE2ODNlOCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZDM0ZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YzOWEwMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cGF0aCBkPSJNMjAgNzkgUTE4IDI3IDczIDE2IFExMTggOCAxMzIgNTIgTDExNiAxMTkgUTgzIDE0MyAzOCAxMTYgWiIgZmlsbD0idXJsKCNiKSIvPgo8cGF0aCBkPSJNNDIgODkgUTQ4IDQyIDkwIDM3IFExMDggMzUgMTE5IDUxIEw5OCAxMTEgUTY4IDEyMyA0MiA4OVoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3Ii8+CjxwYXRoIGQ9Ik03OSAxOSBMMTQyIDE5IEwxMTEgNTUgTDE0OCA1NSBMODMgMTI3IEwxMDEgNzMgTDY2IDczIFoiIGZpbGw9InVybCgjZykiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjx0ZXh0IHg9IjE2NSIgeT0iNzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjU0IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMTAyYjU5Ij5lbFpoaWE8L3RleHQ+Cjx0ZXh0IHg9IjM1NSIgeT0iNzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjU0IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjZjNhNDAwIj5TdG9yZTwvdGV4dD4KPHRleHQgeD0iMTY5IiB5PSIxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iMiIgZmlsbD0iIzQ5NjE3ZiI+WU9VUiBCVVNJTkVTUywgT05FIERFU1RJTkFUSU9OPC90ZXh0Pgo8L3N2Zz4=" alt="Logo elZhia Store"></a><nav><a href="#">Beranda</a><a href="#layanan">Layanan</a><a href="#tentang">Tentang</a><a href="#kontak">Kontak</a></nav><a class="nav-cta" href="https://wa.me/6281597772723?text=Halo%20elZhia%20Store%2C%20saya%20ingin%20bertanya." target="_blank">☏ WhatsApp</a></div></header>

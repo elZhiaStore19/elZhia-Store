@@ -437,6 +437,44 @@ box.addEventListener("click",function(event){
 }catch(e){box.innerHTML='<p style="color:#63748c">Katalog belum dapat dimuat. Silakan hubungi kami melalui WhatsApp.</p>';console.error(e)}
 })();
 </script>
+
+<script>
+/* Global delegated photo click: works even when catalogue cards load later */
+document.addEventListener("click",function(event){
+  const target=event.target;
+  if(!(target instanceof Element))return;
+  const photo=target.closest("#publicProducts .photo-wrap img, .service-card .photo-wrap img");
+  if(!photo)return;
+  event.preventDefault();
+  event.stopPropagation();
+  const overlay=document.createElement("div");
+  overlay.className="product-lightbox";
+  overlay.setAttribute("role","dialog");
+  overlay.setAttribute("aria-modal","true");
+  overlay.setAttribute("aria-label","Foto produk ukuran besar");
+  const closeButton=document.createElement("button");
+  closeButton.type="button";
+  closeButton.className="lightbox-close";
+  closeButton.setAttribute("aria-label","Tutup");
+  closeButton.textContent="×";
+  const large=document.createElement("img");
+  large.src=photo.currentSrc||photo.src;
+  large.alt=photo.alt||"Foto produk";
+  overlay.append(closeButton,large);
+  document.body.appendChild(overlay);
+  document.body.style.overflow="hidden";
+  const close=()=>{
+    overlay.remove();
+    document.body.style.overflow="";
+    document.removeEventListener("keydown",onKey);
+  };
+  const onKey=e=>{if(e.key==="Escape")close()};
+  closeButton.addEventListener("click",close);
+  overlay.addEventListener("click",e=>{if(e.target===overlay)close()});
+  document.addEventListener("keydown",onKey);
+});
+</script>
+
 <section class="info" id="tentang"><div><div class="kicker">KONSULTASI PEMBIAYAAN</div><h2>Butuh dana atau opsi pembiayaan kendaraan?</h2><p>Kami membantu konsultasi awal dan informasi opsi pengajuan ke perusahaan pembiayaan/leasing yang relevan di wilayah Karawang.</p><div class="leasing-list"><span>BFI Finance</span><span>Adira Finance</span><span>WOM Finance</span><span>Mandiri Utama Finance</span><span>ACC</span><span>BAF</span><span>Sinarmas Finance</span><span>dan lainnya</span></div></div><div><div class="kicker">INFORMASI PENTING</div><h2>Pengajuan mengikuti penilaian penyedia</h2><p>Daftar leasing bukan jaminan semua perusahaan menerima setiap pengajuan. Persetujuan, pencairan, bunga, biaya, dan persyaratan ditentukan masing-masing penyedia. elZhia Store tidak menyatakan kemitraan resmi tanpa konfirmasi kerja sama.</p></div></section>
 <section class="contact" id="kontak"><div><div class="kicker">HUBUNGI ELZHIA STORE</div><h2>Ada yang ingin ditanyakan?</h2><p>Hubungi kami untuk konsultasi dan informasi layanan.</p></div><a class="primary" href="https://wa.me/6281597772723?text=Halo%20elZhia%20Store%2C%20saya%20ingin%20konsultasi." target="_blank">WhatsApp 0815-9777-2723 ↗</a></section>
 </main><footer><div class="foot-inner"><img class="foot-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMTUwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzBiMzQ3OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE2ODNlOCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZDM0ZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YzOWEwMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cGF0aCBkPSJNMjAgNzkgUTE4IDI3IDczIDE2IFExMTggOCAxMzIgNTIgTDExNiAxMTkgUTgzIDE0MyAzOCAxMTYgWiIgZmlsbD0idXJsKCNiKSIvPgo8cGF0aCBkPSJNNDIgODkgUTQ4IDQyIDkwIDM3IFExMDggMzUgMTE5IDUxIEw5OCAxMTEgUTY4IDEyMyA0MiA4OVoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3Ii8+CjxwYXRoIGQ9Ik03OSAxOSBMMTQyIDE5IEwxMTEgNTUgTDE0OCA1NSBMODMgMTI3IEwxMDEgNzMgTDY2IDczIFoiIGZpbGw9InVybCgjZykiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjx0ZXh0IHg9IjE2NSIgeT0iNzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjU0IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMTAyYjU5Ij5lbFpoaWE8L3RleHQ+Cjx0ZXh0IHg9IjM1NSIgeT0iNzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjU0IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjZjNhNDAwIj5TdG9yZTwvdGV4dD4KPHRleHQgeD0iMTY5IiB5PSIxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iMiIgZmlsbD0iIzQ5NjE3ZiI+WU9VUiBCVVNJTkVTUywgT05FIERFU1RJTkFUSU9OPC90ZXh0Pgo8L3N2Zz4=" alt="elZhia Store"><div class="foot-note">Your Business, One Destination<br>© 2027 elZhia Store. Semua hak dilindungi.</div></div></footer>

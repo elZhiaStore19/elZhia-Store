@@ -1,204 +1,75 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin EL-Zhia Store</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:#081326;
-  color:#fff;
-  font-family:Arial,sans-serif;
-  padding:24px;
-}
-main{
-  max-width:460px;
-  margin:55px auto;
-  background:#14243d;
-  padding:28px;
-  border-radius:18px;
-}
-h1{color:#58baff}
-input,button{
-  width:100%;
-  padding:14px;
-  margin:9px 0;
-  border:0;
-  border-radius:9px;
-  font-size:15px;
-}
-input{background:#fff;color:#111}
-button{
-  background:#1689e8;
-  color:white;
-  font-weight:bold;
-  cursor:pointer;
-}
-button:disabled{opacity:.6}
-#dashboard{display:none}
-.muted{color:#b9c9dc;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:#081326;color:#fff;font-family:Arial,sans-serif;padding:18px}
+.wrap{max-width:1050px;margin:24px auto}header,.panel{background:#14243d;border:1px solid #29415f;border-radius:16px;padding:22px;margin-bottom:18px}
+h1{color:#58baff;margin:0 0 5px}h2{margin:0 0 16px}p.muted,.muted{color:#b9c9dc;font-size:14px}
+input,textarea,select,button{width:100%;padding:12px;margin:7px 0;border:0;border-radius:8px;font:inherit}
+input,textarea,select{background:#fff;color:#111}textarea{min-height:75px;resize:vertical}
+button{background:#1689e8;color:#fff;font-weight:bold;cursor:pointer}button:disabled{opacity:.55;cursor:wait}
+.secondary{background:#42536a}.danger{background:#c0392b}.success{background:#159957}
+#dashboard{display:none}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{width:auto;min-width:110px}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:11px;border-bottom:1px solid #344761;font-size:14px}th{color:#9fd3ff}
+.thumb{width:58px;height:48px;object-fit:cover;border-radius:7px;background:#263b58}
+#message{min-height:20px}.login{max-width:450px;margin:60px auto}
+@media(max-width:650px){body{padding:10px}.wrap{margin:10px auto}.formgrid{grid-template-columns:1fr}.panel,header{padding:16px}}
 </style>
 </head>
-
-<body>
-<main>
-<h1>EL-Zhia Store</h1>
-<p class="muted">Admin Control Panel</p>
-
-<section id="login">
-<h3>Login Admin</h3>
-
-<input id="email" type="email"
-placeholder="Email admin" autocomplete="username">
-
-<input id="password" type="password"
-placeholder="Password" autocomplete="current-password">
-
-<button id="loginButton" type="button">Masuk</button>
-
-<p id="message" class="muted">
-Memuat sistem...
-</p>
+<body><div class="wrap">
+<header><h1>EL-Zhia Store</h1><p class="muted">Admin Control Panel — Kelola katalog produk</p></header>
+<section id="login" class="panel login">
+<h2>Login Admin</h2>
+<input id="email" type="email" placeholder="Email admin" autocomplete="username">
+<input id="password" type="password" placeholder="Password" autocomplete="current-password">
+<button id="loginButton" type="button">Masuk</button><p id="message" class="muted">Memuat sistem...</p>
 </section>
-
-<section id="dashboard">
-<h2>Selamat datang, Admin!</h2>
-<p id="identity"></p>
-<p class="muted">
-Akses administrator berhasil diverifikasi.
-</p>
-<button id="logoutButton" type="button">Logout</button>
+<div id="dashboard">
+<section class="panel">
+<div class="actions" style="justify-content:space-between;align-items:center"><div><h2>Dashboard Produk</h2><p class="muted">Tambah, edit, hapus, dan unggah foto produk.</p></div><button id="logoutButton" class="secondary" type="button">Logout</button></div>
+<p id="identity" class="muted"></p><p id="status" class="muted" role="status"></p>
 </section>
-</main>
-
+<section class="panel">
+<h2 id="formTitle">Tambah Produk</h2>
+<form id="productForm">
+<input id="productId" type="hidden">
+<label>Nama produk</label><input id="name" required maxlength="160" placeholder="Nama produk">
+<div class="formgrid"><div><label>Kategori</label><input id="category" value="Umum" maxlength="80"></div><div><label>Harga (Rp)</label><input id="price" type="number" min="0" step="1" value="0" required></div></div>
+<label>Deskripsi</label><textarea id="description" placeholder="Keterangan produk"></textarea>
+<label>Foto produk (JPG, PNG, WEBP maks. 5 MB)</label><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp">
+<label>Atau URL foto (opsional)</label><input id="imageUrl" type="url" placeholder="https://...">
+<div class="formgrid"><div><label>Urutan tampil</label><input id="sortOrder" type="number" value="0" step="1"></div><div><label>Status</label><select id="isActive"><option value="true">Aktif — tampil di website</option><option value="false">Nonaktif — disembunyikan</option></select></div></div>
+<div class="actions"><button id="saveButton" type="submit">Simpan Produk</button><button id="resetButton" class="secondary" type="button">Kosongkan Form</button></div>
+</form>
+</section>
+<section class="panel"><h2>Daftar Produk</h2><div class="tablewrap"><table><thead><tr><th>Foto</th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="productRows"><tr><td colspan="6">Memuat data...</td></tr></tbody></table></div></section>
+</div></div>
 <script>
-const SUPABASE_URL =
-"https://nbyiunekjvlfglktfjao.supabase.co";
-
-const SUPABASE_KEY =
-"sb_publishable_bAZFglBVDo4k9HcgQ6ZaNg_eowfp1wD";
-
-const message = document.getElementById("message");
-const loginButton = document.getElementById("loginButton");
-
-function showLogin(){
-  document.getElementById("login").style.display="block";
-  document.getElementById("dashboard").style.display="none";
-}
-
-function showDashboard(user){
-  document.getElementById("login").style.display="none";
-  document.getElementById("dashboard").style.display="block";
-  document.getElementById("identity").textContent=user.email;
-}
-
-if(!window.supabase){
-  message.textContent =
-  "Gagal memuat Supabase. Periksa koneksi internet.";
-}else{
-  const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-
-  async function checkAdmin(){
-    try{
-      const {data:{user},error:userError} =
-        await db.auth.getUser();
-
-      if(userError) throw userError;
-
-      if(!user){
-        showLogin();
-        return;
-      }
-
-      const {data,error} = await db
-        .from("admin_users")
-        .select("user_id")
-        .eq("user_id",user.id)
-        .maybeSingle();
-
-      if(error) throw error;
-
-      if(!data){
-        await db.auth.signOut();
-        showLogin();
-        message.textContent =
-          "Akun ini belum memiliki izin administrator.";
-        return;
-      }
-
-      showDashboard(user);
-
-    }catch(error){
-      showLogin();
-      message.textContent =
-        "Kesalahan: "+error.message;
-    }
-  }
-
-  async function login(){
-    const email =
-      document.getElementById("email").value.trim();
-
-    const password =
-      document.getElementById("password").value;
-
-    if(!email || !password){
-      message.textContent =
-        "Isi email dan password terlebih dahulu.";
-      return;
-    }
-
-    loginButton.disabled=true;
-    message.textContent="Sedang memeriksa akun...";
-
-    try{
-      const {error} = await db.auth.signInWithPassword({
-        email:email,
-        password:password
-      });
-
-      if(error) throw error;
-
-      await checkAdmin();
-
-    }catch(error){
-      message.textContent =
-        "Login gagal: "+error.message;
-    }finally{
-      loginButton.disabled=false;
-    }
-  }
-
-  async function logout(){
-    const {error} = await db.auth.signOut();
-
-    if(error){
-      message.textContent=error.message;
-      return;
-    }
-
-    showLogin();
-    message.textContent="Anda sudah logout.";
-  }
-
-  loginButton.addEventListener("click",login);
-
-  document.getElementById("logoutButton")
-    .addEventListener("click",logout);
-
-  message.textContent="Sistem siap. Silakan login.";
-
-  checkAdmin();
-}
-</script>
-</body>
-</html>
+const SUPABASE_URL="https://nbyiunekjvlfglktfjao.supabase.co";
+const SUPABASE_KEY="sb_publishable_bAZFglBVDo4k9HcgQ6ZaNg_eowfp1wD";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const el=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(n)||0);
+let products=[];
+function note(t){el("status").textContent=t}
+function resetForm(){el("productForm").reset();el("productId").value="";el("category").value="Umum";el("price").value="0";el("sortOrder").value="0";el("isActive").value="true";el("imageUrl").value="";el("imageFile").value="";el("formTitle").textContent="Tambah Produk";el("saveButton").textContent="Simpan Produk"}
+function showLogin(msg=""){el("login").style.display="block";el("dashboard").style.display="none";if(msg)el("message").textContent=msg}
+function showDashboard(user){el("login").style.display="none";el("dashboard").style.display="block";el("identity").textContent="Login sebagai: "+user.email}
+async function checkAdmin(){const {data:{user},error}=await db.auth.getUser();if(error||!user){showLogin();return}const {data,error:ae}=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();if(ae)throw ae;if(!data){await db.auth.signOut();showLogin("Akun ini tidak memiliki izin administrator.");return}showDashboard(user);await loadProducts()}
+async function loadProducts(){note("Memuat produk...");const {data,error}=await db.from("products").select("*").order("sort_order",{ascending:true}).order("created_at",{ascending:false});if(error)throw error;products=data||[];renderProducts();note(products.length+" produk ditemukan.")}
+function renderProducts(){const body=el("productRows");if(!products.length){body.innerHTML='<tr><td colspan="6">Belum ada produk. Tambahkan produk melalui formulir di atas.</td></tr>';return}body.innerHTML=products.map(p=>'<tr><td>'+(p.image_url?'<img class="thumb" src="'+escapeAttr(p.image_url)+'" alt="">':'—')+'</td><td><b>'+escapeHtml(p.name)+'</b></td><td>'+escapeHtml(p.category||"Umum")+'</td><td>'+money(p.price)+'</td><td>'+(p.is_active?'Aktif':'Nonaktif')+'</td><td><div class="actions"><button type="button" data-edit="'+p.id+'">Edit</button><button type="button" class="danger" data-delete="'+p.id+'">Hapus</button></div></td></tr>').join("")}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeAttr(s){return escapeHtml(s)}
+function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;el("productId").value=p.id;el("name").value=p.name;el("category").value=p.category||"Umum";el("price").value=p.price;el("description").value=p.description||"";el("imageUrl").value=p.image_url||"";el("sortOrder").value=p.sort_order||0;el("isActive").value=String(p.is_active);el("imageFile").value="";el("formTitle").textContent="Edit Produk";el("saveButton").textContent="Perbarui Produk";window.scrollTo({top:0,behavior:"smooth"})}
+async function uploadImage(file){if(!file)return null;if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Format foto harus JPG, PNG, atau WEBP.");if(file.size>5*1024*1024)throw new Error("Ukuran foto maksimal 5 MB.");const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";const path=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;const {error}=await db.storage.from("products").upload(path,file,{upsert:false,contentType:file.type});if(error)throw error;return db.storage.from("products").getPublicUrl(path).data.publicUrl}
+el("loginButton").addEventListener("click",async()=>{const email=el("email").value.trim(),password=el("password").value;if(!email||!password){el("message").textContent="Isi email dan password terlebih dahulu.";return}const b=el("loginButton");b.disabled=true;el("message").textContent="Memeriksa akun...";try{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await checkAdmin()}catch(e){el("message").textContent="Login gagal: "+e.message}finally{b.disabled=false}});
+el("logoutButton").addEventListener("click",async()=>{await db.auth.signOut();showLogin("Anda sudah logout.")});
+el("productForm").addEventListener("submit",async ev=>{ev.preventDefault();const b=el("saveButton");b.disabled=true;note("Menyimpan produk...");try{let image_url=el("imageUrl").value.trim()||null;const file=el("imageFile").files[0];if(file)image_url=await uploadImage(file);const payload={name:el("name").value.trim(),category:el("category").value.trim()||"Umum",description:el("description").value.trim(),price:Number(el("price").value),image_url,is_active:el("isActive").value==="true",sort_order:Number(el("sortOrder").value)||0,updated_at:new Date().toISOString()};if(!payload.name)throw new Error("Nama produk wajib diisi.");const id=el("productId").value;const q=id?db.from("products").update(payload).eq("id",id):db.from("products").insert(payload);const {error}=await q;if(error)throw error;resetForm();await loadProducts();note("Produk berhasil disimpan.")}catch(e){note("Gagal menyimpan: "+e.message)}finally{b.disabled=false}});
+el("resetButton").addEventListener("click",resetForm);
+el("productRows").addEventListener("click",async ev=>{const edit=ev.target.closest("[data-edit]"),del=ev.target.closest("[data-delete]");if(edit){editProduct(edit.dataset.edit);return}if(del){const p=products.find(x=>x.id===del.dataset.delete);if(!p||!confirm('Hapus produk "'+p.name+'"?'))return;try{note("Menghapus produk...");const {error}=await db.from("products").delete().eq("id",p.id);if(error)throw error;await loadProducts();note("Produk berhasil dihapus.")}catch(e){note("Gagal menghapus: "+e.message)}}});
+if(!window.supabase){showLogin("Supabase gagal dimuat. Periksa koneksi internet.")}else{el("message").textContent="Sistem siap. Silakan login.";checkAdmin().catch(e=>showLogin("Kesalahan koneksi: "+e.message))}
+</script></body></html>
